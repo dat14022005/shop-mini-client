@@ -1,11 +1,11 @@
 export default function Banner() {
   return (
-    <section className="banner">
-      <div className="container banner-inner">
-        <h1>Chào mừng đến với ShopMini</h1>
-        <p>Mua sắm trực tuyến dễ dàng và tiện lợi</p>
-        <a href="/products" className="btn">
-          Xem sản phẩm
+    <section id="trang-chu" className="banner">
+      <div className="banner-inner">
+        <h1>Mua sắm cùng ShopMini</h1>
+        <p>Khám phá thời trang, đồ điện tử và những món đồ dùng hằng ngày.</p>
+        <a href="#san-pham" className="btn">
+          Mua ngay
         </a>
       </div>
     </section>

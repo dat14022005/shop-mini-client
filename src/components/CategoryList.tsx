@@ -1,16 +1,23 @@
 import { categories } from "../data/categories";
-export default function CategoryList() {
+
+type Props = {
+  category: string;
+  onChange: (category: string) => void;
+};
+
+export default function CategoryList({ category, onChange }: Props) {
   return (
-    <section className="category-section">
-      <div className="container">
-        <h2><p>Danh mục sản phẩm</p></h2>
-        <div className="category-list">
-          {categories.map((category) => (
-            <button key={category.id} className="category-item">
-              {category.name}
-            </button>
-          ))}
-        </div>
+    <section id="san-pham" className="container category-section" aria-labelledby="category-title">
+      <h2 id="category-title">Danh mục sản phẩm</h2>
+      <div className="category-list">
+        <button className="category-item" aria-pressed={category === ""} onClick={() => onChange("")}>
+          Tất cả
+        </button>
+        {categories.map((name) => (
+          <button key={name} className="category-item" aria-pressed={category === name} onClick={() => onChange(name)}>
+            {name}
+          </button>
+        ))}
       </div>
     </section>
   );

@@ -1,14 +1,4 @@
-export type Categories = {
-  id: number;
-  name: string;
- 
-};
+import { products } from "./products";
+import { getCategories } from "../utils/product";
 
-
-export const categories:  Categories[] = [
-  { id: 1, name: 'Tất cả' },
-  { id: 2, name: 'Áo' },
-  { id: 3, name: 'Quần' },
-  { id: 4, name: 'Điện Tử' },
-  { id: 5, name: 'Balo' },]
-;
+export const categories = getCategories(products);

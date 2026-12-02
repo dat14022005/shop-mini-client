@@ -3,7 +3,7 @@ import { products } from "../src/data/products.ts";
 import { addToCart, updateQuantity, removeFromCart, countItems, calcTotal } from "../src/utils/cart.ts";
 import type { CartItem } from "../src/utils/cart.ts";
 import { formatPrice } from "../src/utils/format.ts";
-import { filterProducts, getCategories } from "../src/utils/product.ts";
+import { filterProducts, getCategories, groupByCategory, searchByPriceRange } from "../src/utils/product.ts";
 
 let cart: CartItem[] = [];
 cart = addToCart(cart, products[0]);      // Áo thun x1
@@ -19,9 +19,14 @@ console.log(cart.map((i) => `${i.product.name} x${i.quantity}`));
 console.log("Danh mục:", getCategories(products));
 console.log(
   "Điện tử, giá tăng dần:",
-  filterProducts(products, { category: 2, sort: "asc" }).map((p) => p.name)
+  filterProducts(products, { category: "Điện tử", sort: "asc" }).map((p) => p.name)
 );
 console.log(
   "Tìm 'áo', tối đa 300k:",
   filterProducts(products, { keyword: "áo", maxPrice: 300000 }).map((p) => p.name)
 );
+console.log(
+  "Giá từ 150.000 đến 245.000 đ:",
+  searchByPriceRange(products, 150000, 245000).map((product) => product.name)
+);
+console.log("Số sản phẩm theo danh mục:", groupByCategory(products));
