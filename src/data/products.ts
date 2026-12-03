@@ -5,7 +5,8 @@ export type Product = {
   image: string;
   category: string;
   stock: number;
-inStock: boolean; // Thêm dòng này
+  inStock?: boolean;
+  description?: string;
 };
 
 export const products: Product[] = [
