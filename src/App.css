@@ -210,6 +210,7 @@ main { padding-block: 24px 64px; }
 
 .detail img { width: 100%; border-radius: 18px; background: #e7edf8; }
 .detail-info { display: grid; justify-items: start; gap: 12px; }
+.detail-info a.product-category { color: var(--brand); text-decoration: underline; }
 .detail-actions, .cart-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .detail-actions input { width: 80px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; }
 

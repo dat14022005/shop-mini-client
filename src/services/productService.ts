@@ -9,8 +9,3 @@ export async function getProducts(signal?: AbortSignal): Promise<Product[]> {
   }
   return response.json();
 }
-
-export async function getProductById(id: number, signal?: AbortSignal): Promise<Product | undefined> {
-  const products = await getProducts(signal);
-  return products.find((product) => product.id === id);
-}
